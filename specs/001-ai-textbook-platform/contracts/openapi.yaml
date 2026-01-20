@@ -1,0 +1,215 @@
+openapi: 3.0.0
+info:
+  title: AI Textbook Platform API
+  version: 1.0.0
+  description: API for the AI-Powered Physical AI & Humanoid Robotics Textbook.
+paths:
+  /auth/signup:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserSignup'
+      responses:
+        '201':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+  /auth/login:
+    post:
+      summary: Log in a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLogin'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+  /users/me/profile:
+    get:
+      summary: Get user profile
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonalizationProfile'
+    put:
+      summary: Update user profile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonalizationProfileUpdate'
+      responses:
+        '200':
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonalizationProfile'
+  /content/modules/{moduleId}/chapters/{chapterId}:
+    get:
+      summary: Get chapter content
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: chapterId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chapter content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookContent'
+  /chat:
+    post:
+      summary: Interact with the chatbot
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Chatbot response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+  /content/translate:
+    post:
+      summary: Translate content
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranslationRequest'
+      responses:
+        '200':
+          description: Translated content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationResponse'
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+    UserSignup:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        software_experience:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        hardware_experience:
+          type: string
+          enum: [beginner, intermediate, advanced]
+    UserLogin:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    PersonalizationProfile:
+      type: object
+      properties:
+        software_experience:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        hardware_experience:
+          type: string
+          enum: [beginner, intermediate, advanced]
+    PersonalizationProfileUpdate:
+      type: object
+      properties:
+        software_experience:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        hardware_experience:
+          type: string
+          enum: [beginner, intermediate, advanced]
+    BookContent:
+      type: object
+      properties:
+        content_id:
+          type: string
+        html_content:
+          type: string
+    ChatRequest:
+      type: object
+      properties:
+        query:
+          type: string
+        selected_text:
+          type: string
+    ChatResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+    TranslationRequest:
+      type: object
+      properties:
+        content_id:
+          type: string
+        target_language:
+          type: string
+          enum: [ur]
+    TranslationResponse:
+      type: object
+      properties:
+        translated_text:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

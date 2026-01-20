@@ -31,7 +31,12 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **Documentation-First**: Does this plan start with documentation?
+- [ ] **Accessibility & Usability**: Have accessibility and usability been considered in the design?
+- [ ] **Test-First Documentation**: Are documentation examples and tutorials planned to be validated through testing?
+- [ ] **Version Control & Traceability**: Is there a clear plan for versioning and linking changes to issues?
+- [ ] **Community Engagement**: Does the plan consider community contributions and feedback?
+- [ ] **Quality Assurance**: Is there a peer review process planned for the documentation?
 
 ## Project Structure
 

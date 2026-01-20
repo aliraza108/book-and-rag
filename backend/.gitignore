@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.poetry/
+.pytest_cache/
+.coverage

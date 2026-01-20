@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.poetry/
+.pytest_cache/
+.coverage
+
+# Node.js
+node_modules/
+build/
+dist/
+.docusaurus/
+
+# General
+.env*
+*.log
+*.sqlite
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

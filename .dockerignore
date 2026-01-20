@@ -1,0 +1,17 @@
+.git
+.gitignore
+node_modules
+.vscode
+.idea
+__pycache__
+*.pyc
+.venv
+venv
+.poetry
+.pytest_cache
+.coverage
+.env*
+*.log
+*.sqlite
+.DS_Store
+Thumbs.db
